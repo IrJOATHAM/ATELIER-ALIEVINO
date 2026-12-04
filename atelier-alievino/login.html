@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Atelier ALIEVINO</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #8B4513, #2C1810);
+        }
+        .login-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 420px;
+        }
+        .login-box h1 { color: #8B4513; text-align: center; margin-bottom: 0.5rem; letter-spacing: 2px; }
+        .login-box p { text-align: center; color: #666; margin-bottom: 2rem; font-size: 0.9rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #2C1810; font-weight: 500; font-size: 0.9rem; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 0.8rem 1rem; border: 1px solid #ddd; border-radius: 10px;
+            font-family: inherit; font-size: 0.95rem; transition: all 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: #8B4513; box-shadow: 0 0 0 3px rgba(139,69,19,0.1);
+        }
+        .btn-login-submit {
+            width: 100%; padding: 1rem; background: #8B4513; color: white; border: none;
+            border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.3s; margin-top: 1rem;
+        }
+        .btn-login-submit:hover { background: #6B3410; transform: translateY(-2px); }
+        .back-link { display: block; text-align: center; margin-top: 1.5rem; color: #8B4513; text-decoration: none; font-size: 0.9rem; }
+        .alert { padding: 0.8rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.85rem; display: none; }
+        .alert.error { background: #fee; color: #c00; border: 1px solid #fcc; display: block; }
+        .alert.success { background: #efe; color: #060; border: 1px solid #cfc; display: block; }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>ALIEVINO</h1>
+        <p>Connectez-vous à votre espace</p>
+        
+        <div class="alert" id="alertBox"></div>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="email" required placeholder="votre@email.com" value="admin@alievino.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required placeholder="••••••••" value="Admin@2024">
+            </div>
+            <div class="form-group">
+                <label for="role">Rôle</label>
+                <select id="role" name="role" autocomplete="off" required>
+                    <option value="admin">Administrateur</option>
+                    <option value="direction_technique">Direction Technique</option>
+                    <option value="commercial">Service Commercial</option>
+                    <option value="visiteur">Visiteur</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-login-submit" id="submitBtn">Se connecter</button>
+        </form>
+        <a href="index.html" class="back-link">← Retour à l'accueil</a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('loginForm');
+            const alertBox = document.getElementById('alertBox');
+            const submitBtn = document.getElementById('submitBtn');
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                alertBox.className = 'alert';
+                alertBox.style.display = 'none';
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Connexion en cours...';
+
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value;
+                const role = document.getElementById('role').value;
+
+                try {
+                    const res = await API.post('auth.php?action=login', { email, password, role });
+                    alertBox.className = 'alert success';
+                    alertBox.style.display = 'block';
+                    alertBox.textContent = '✅ Connexion réussie ! Redirection...';
+                    setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+                } catch (err) {
+                    alertBox.className = 'alert error';
+                    alertBox.style.display = 'block';
+                    alertBox.textContent = '❌ ' + (err.message || 'Erreur de connexion');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Se connecter';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

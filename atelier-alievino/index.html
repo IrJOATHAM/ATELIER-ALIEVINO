@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier ALIEVINO - Accueil</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>ALIEVINO</h1>
+                <span>R.D.Congo</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="active">Accueil</a>
+                <a href="#produits">Produits</a>
+                <a href="#activites">Activités</a>
+                <a href="#galerie">Galerie</a>
+                <a href="#realisations">Réalisations</a>
+                <a href="#actualites">Information</a>
+                
+                <!-- BOUTON S'ABONNER -->
+                <a href="#" class="btn-login" onclick="document.getElementById('abonnementModal').style.display='flex'; return false;" style="background: var(--accent); margin-right: 10px;">S'abonner</a>
+                <a href="login.html" class="btn-login">Connexion</a>
+            </nav>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- HERO SLIDER GALERIE -->
+    <section class="hero-slider" id="galerie">
+        <div class="slider-wrapper">
+            <div class="slider-container" id="slider">
+                <div class="slider-loading">Chargement...</div>
+            </div>
+            <div class="owner-profile">
+                <img src="https://via.placeholder.com/300x400" id="ownerImg" alt="Propriétaire">
+                <h3 id="ownerName">Chargement...</h3>
+                <p id="ownerText">Chargement du texte de présentation...</p>
+            </div>
+        </div>
+        <button class="slider-btn prev" id="prevBtn">❮</button>
+        <button class="slider-btn next" id="nextBtn">❯</button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <div class="slider-caption" id="sliderCaption"></div>
+    </section>
+
+    <!-- BANNIÈRE DÉFILANTE -->
+        <!-- BANNIÈRE DÉFILANTE -->
+    <div id="marquee-container" style="display: none; background: var(--primary); color: white; padding: 0.8rem 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); overflow: hidden; width: 100%;">
+        <marquee behavior="scroll" direction="left" scrollamount="8" style="font-weight:500; font-size:1.2rem; width: 100%;">
+            <span id="marquee-text" style="white-space: nowrap;"></span>
+        </marquee>
+    </div>
+
+    <!-- SECTION PRODUITS -->
+    <section class="section" id="produits">
+        <div class="container">
+            <h2 class="section-title">NOS PRODUITS</h2>
+            <p class="section-subtitle">Découvrez Nos Produit pour vos Construictions </p>
+            <div class="produits-grid" id="produitsGrid"></div>
+        </div>
+    </section>
+
+    <!-- SECTION ACTIVITÉS -->
+    <section class="section section-alt" id="activites">
+        <div class="container">
+            <h2 class="section-title">Nos Activités</h2>
+            <div class="activites-grid" id="activitesGrid"></div>
+        </div>
+    </section>
+
+    <!-- SECTION RÉALISATIONS -->
+    <section class="section" id="realisations">
+        <div class="container">
+            <h2 class="section-title">Nos Réalisations</h2>
+            <div class="produits-grid" id="realisationsGrid"></div>
+        </div>
+    </section>
+
+    <!-- SECTION ACTUALITÉS -->
+    <section class="section section-alt" id="actualites">
+        <div class="container">
+            <h2 class="section-title">Actualités</h2>
+            <div class="actualites-grid" id="actualitesGrid"></div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>ALIEVINO</h3>
+                <p>Atelier de construction de qualité depuis des années. Fabrication des blocs et Brique.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Navigation</h3>
+                <a href="#produits">Nos Produits</a>
+                <a href="#activites">Nos Activités</a>
+                <a href="#galerie">Galerie</a>
+                <a href="#realisations">Réalisations</a>
+                <!-- BOUTON S'ABONNER DANS LE FOOTER -->
+                <a href="#" onclick="openAbonnementModal(event)" style="color: var(--accent); font-weight: bold; margin-top: 10px; display: inline-block;">📧 S'abonner aux actualités</a>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>📧 admin@alievino.com</p>
+                <p>📞 +243995809432</p>
+                <p>📍 Localisation</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Atelier ALIEVINO - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <!-- MODAL QUESTION (Existant) -->
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Poser une question</h3>
+            <form id="questionForm">
+                <input type="hidden" id="questionProduitId">
+                <textarea placeholder="Votre question..." required rows="4"></textarea>
+                <button type="submit" class="btn-primary">Envoyer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ABONNEMENT (Nouveau) -->
+    <div class="modal" id="abonnementModal">
+    <div class="modal-content" style="text-align:center; max-width: 450px;">
+        <span class="modal-close" onclick="closeAbonnement()">&times;</span>
+
+        <!-- Étape 1 : saisie du numéro -->
+        <div id="aboStep1">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">📱 Abonnez-vous via WhatsApp</h3>
+            <p style="color:#666; font-size:0.9rem; margin-bottom:1.5rem;">
+                Recevez toutes nos actualités directement sur votre numéro WhatsApp.
+            </p>
+            <form onsubmit="demanderAbonnement(event)">
+                <input type="tel" id="telAbonnement" required
+                       placeholder="+243 995 809 432"
+                       pattern="^\+?[0-9 ]{9,20}$"
+                       style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px; margin-bottom:1rem; font-family:inherit;">
+                <input type="text" id="nomAbonnement" placeholder="Votre nom (optionnel)"
+                       style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px; margin-bottom:1rem; font-family:inherit;">
+                <button type="submit" class="btn-primary" style="width:100%;">Recevoir mon code</button>
+            </form>
+            <p id="msgAbo1" style="margin-top:1rem; font-weight:500; display:none;"></p>
+        </div>
+
+        <!-- Étape 2 : confirmation du code -->
+        <div id="aboStep2" style="display:none;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">✅ Confirmez votre abonnement</h3>
+            <p style="color:#666; font-size:0.9rem; margin-bottom:1rem;">
+                Cliquez sur le bouton WhatsApp ci-dessous, puis revenez ici saisir le code reçu.
+            </p>
+            <a id="waLien" href="#" target="_blank" class="btn-primary"
+               style="display:block; padding:0.8rem; border-radius:8px; text-decoration:none; margin-bottom:1rem;">
+                📲 Ouvrir WhatsApp
+            </a>
+            <form onsubmit="confirmerAbonnement(event)">
+                <input type="hidden" id="telConfirme">
+                <input type="text" id="codeConfirme" required placeholder="ALV-XXXXXX"
+                       style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px; margin-bottom:1rem; text-align:center; font-family:monospace; font-size:1.1rem; letter-spacing:2px;">
+                <button type="submit" class="btn-primary" style="width:100%;">Confirmer</button>
+            </form>
+            <p id="msgAbo2" style="margin-top:1rem; font-weight:500; display:none;"></p>
+        </div>
+    </div>
+</div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

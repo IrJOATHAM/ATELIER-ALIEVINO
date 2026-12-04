@@ -1,0 +1,593 @@
+/* ========== RESET & VARIABLES ========== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary: #8B4513;
+    --primary-dark: #6B3410;
+    --secondary: #D4A574;
+    --accent: #C9A961;
+    --dark: #2C1810;
+    --light: #FDF8F3;
+    --gray: #666;
+    --white: #fff;
+    --shadow: 0 4px 20px rgba(0,0,0,0.1);
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark);
+    background: var(--light);
+    line-height: 1.6;
+}
+
+/* ========== HEADER ========== */
+.header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255,255,255,0.98);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 1.6rem;
+    color: var(--primary);
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.logo span {
+    font-size: 0.75rem;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--primary);
+}
+
+.nav-menu a:not(.btn-login)::after {
+    content: '';
+    position: absolute;
+    bottom: -5px; left: 0;
+    width: 0; height: 2px;
+    background: var(--primary);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover::after { width: 100%; }
+
+.btn-login {
+    background: var(--primary);
+    color: var(--white) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    transition: var(--transition);
+}
+
+.btn-login:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary);
+}
+
+/* ========== HERO SLIDER ========== */
+.hero-slider {
+    position: relative;
+    height: 85vh;
+    margin-top: 80px;
+    overflow: hidden;
+    background: var(--dark);
+}
+
+.slider-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slider-loading {
+    color: white;
+    text-align: center;
+    padding-top: 20%;
+    font-size: 1.2rem;
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    background-size: cover;
+    background-position: center;
+}
+
+.slide.active { opacity: 1; }
+
+.slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.3);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 55px; height: 55px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+}
+
+.slider-btn:hover {
+    background: var(--primary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.slider-btn.prev { left: 20px; }
+.slider-btn.next { right: 20px; }
+
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.dot.active {
+    background: var(--accent);
+    width: 30px;
+    border-radius: 6px;
+}
+
+.slider-caption {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    text-align: center;
+    z-index: 5;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    width: 100%;
+}
+
+.slider-caption h3 { font-size: 2rem; margin-bottom: 0.5rem; }
+.slider-caption p { font-size: 1.1rem; opacity: 0.9; }
+
+/* ========== SECTIONS ========== */
+.section { padding: 5rem 2rem; }
+.section-alt { background: #F5EBE0; }
+.container { max-width: 1400px; margin: 0 auto; }
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--gray);
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+/* ========== GRILLES ========== */
+.produits-grid, .activites-grid, .formations-grid, .actualites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.card-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+.card-title { font-size: 1.2rem; color: var(--primary); margin-bottom: 0.5rem; }
+.card-desc { color: var(--gray); font-size: 0.9rem; flex: 1; margin-bottom: 1rem; }
+.card-price { font-size: 1.3rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: 0.6rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ========== MODAL ========== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px; right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--gray);
+}
+
+.modal-content h3 { color: var(--primary); margin-bottom: 1rem; }
+.modal-content textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: var(--dark);
+    color: #ccc;
+    padding: 3rem 2rem 1rem;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.footer-col h3 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer-col a, .footer-col p {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.footer-col a:hover { color: var(--accent); }
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid #444;
+    font-size: 0.85rem;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-menu {
+        position: fixed;
+        top: 70px; left: -100%;
+        flex-direction: column;
+        background: white;
+        width: 100%;
+        padding: 2rem;
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+    }
+    .nav-menu.active { left: 0; }
+    .hero-slider { height: 60vh; }
+    .slider-caption h3 { font-size: 1.3rem; }
+    .section-title { font-size: 1.8rem; }
+}
+/* Nouveau layout pour le slider + propriétaire */
+/* Layout Slider (3/4) + Propriétaire (1/4) */
+.hero-slider {
+    position: relative;
+    height: 85vh;
+    margin-top: 80px;
+    background: var(--dark);
+}
+
+.slider-wrapper {
+    display: flex;
+    flex-direction: row; /* Force l'alignement horizontal */
+    width: 100%;
+    height: 100%;
+}
+
+.slider-container {
+    width: 75%; /* 3/4 pour la galerie */
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #222; /* Fond sombre si pas d'image */
+}
+
+.owner-profile {
+    width: 25%; /* 1/4 pour le propriétaire */
+    height: 100%;
+    background: white;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.owner-profile img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--primary);
+    margin-bottom: 1rem;
+    background: #eee;
+}
+
+.owner-profile h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.owner-profile p {
+    color: var(--gray);
+    font-size: 0.85rem;
+    text-align: justify;
+    line-height: 1.6;
+}
+
+/* Boutons du slider positionnés par rapport à la zone de 75% */
+.slider-btn.next {
+    right: 26%; /* Juste à gauche du propriétaire */
+}
+
+.slider-dots {
+    left: 37.5%; /* Centré sur les 75% */
+}
+
+/* Responsive : sur mobile, on empile */
+@media (max-width: 900px) {
+    .slider-wrapper { flex-direction: column; }
+    .slider-container { width: 100%; height: 60vh; }
+    .owner-profile { width: 100%; height: auto; padding: 1.5rem; }
+    .slider-btn.next { right: 20px; }
+    .slider-dots { left: 50%; }
+}
+/* --- CORRECTION POUR LA SECTION ACTIVITÉS --- */
+.activites-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1rem;
+    width: 100%;
+    max-width: 900px; /* On limite la largeur pour que ce soit lisible */
+    margin: 0 auto; /* Centré */
+}
+
+/* Style du conteneur du bouton */
+.activites-grid > div {
+    width: 100%;
+}
+
+/* Le bouton lui-même */
+.activites-grid button.btn-primary {
+    width: 100%;
+    text-align: left;
+    padding: 1.2rem 1.5rem;
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    background-color: var(--primary); /* Couleur marron */
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* La zone de texte qui s'ouvre */
+.activite-content-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 4px solid var(--primary);
+    margin-top: -5px; /* Pour coller au bouton */
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #444;
+}
+
+/* Pour que le texte long ne dépasse pas */
+.activite-content-box p {
+    white-space: pre-wrap; /* Garde les retours à la ligne */
+    word-wrap: break-word; /* Coupe les mots trop longs */
+    overflow-wrap: break-word;
+}
+/* Réduire la taille de la grille et des images des réalisations */
+#realisationsGrid {
+    max-width: 200px; /* Limite la largeur de la grille */
+    margin: 0 auto;    /* Centre la grille */
+}
+
+#realisationsGrid .card-img {
+    height: 200px !important; /* Réduit la hauteur de l'image (au lieu de 250px) */
+    object-fit: cover;
+}
+/* Réduire la taille des boutons d'activités */
+#activitesGrid {
+    max-width: 800px; /* Limite la largeur de la zone */
+    margin: 0 auto;   /* Centre les boutons */
+}
+
+#activitesGrid button.btn-primary {
+    padding: 0.8rem 1.2rem; /* Réduit l'espace à l'intérieur du bouton */
+    font-size: 1rem;        /* Réduit légèrement la taille du texte */
+}
+/* Bannière d'information défilante */
+.info-banner {
+    background: var(--primary);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.info-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    overflow: hidden;
+}
+
+.info-badge {
+    background: white;
+    color: var(--primary);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.info-ticker {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.info-ticker span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: defilement 20s linear infinite;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+@keyframes defilement {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}

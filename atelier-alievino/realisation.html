@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la réalisation - ALIEVINO</title>
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS spécifique pour cette page -->
+    <style>
+        body { background: #FDF8F3; font-family: 'Poppins', sans-serif; margin: 0; padding: 0; }
+        
+        .page-header {
+            background: white; padding: 1rem 2rem; display: flex; justify-content: space-between; 
+            align-items: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000;
+        }
+        .page-header h1 { color: #8B4513; letter-spacing: 3px; margin: 0; font-size: 1.5rem; }
+        .page-header a { color: #8B4513; text-decoration: none; font-weight: bold; }
+
+        .container-detail { max-width: 1200px; margin: 0 auto; padding: 3rem 2rem; }
+        
+        .realisation-title { color: #8B4513; font-size: 2.5rem; text-align: center; margin-bottom: 2rem; }
+        
+        .realisation-description {
+            background: white; padding: 2rem; border-radius: 15px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 3rem; 
+            line-height: 1.8; color: #444; border-left: 5px solid #8B4513;
+        }
+        .realisation-description h2 { color: #8B4513; margin-bottom: 1rem; font-size: 1.3rem; }
+        
+        .photos-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .photos-grid img {
+            width: 100%; height: 250px; object-fit: cover; 
+            border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .photos-grid img:hover { transform: scale(1.03); }
+        
+        .btn-retour { 
+            display: inline-block; margin-bottom: 2rem; padding: 0.6rem 1.2rem; 
+            background: #8B4513; color: white; text-decoration: none; border-radius: 5px;
+            font-weight: 500;
+        }
+        .btn-retour:hover { background: #6B3410; }
+        
+        .loading { text-align: center; font-size: 1.2rem; color: #666; padding: 3rem; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="page-header">
+        <h1>ALIEVINO</h1>
+        <a href="index.html">← Retour à l'accueil</a>
+    </header>
+
+    <!-- CONTENU -->
+    <div class="container-detail">
+        <a href="index.html#realisations" class="btn-retour">← Voir toutes les réalisations</a>
+        
+        <h1 class="realisation-title" id="titreRealisation">Chargement...</h1>
+        
+        <!-- DESCRIPTION -->
+        <div class="realisation-description" id="descriptionRealisation" style="display: none;">
+            <h2>À propos de cette réalisation</h2>
+            <p id="texteDescription"></p>
+        </div>
+
+        <!-- GALERIE PHOTOS -->
+        <h2 style="color: #8B4513; margin-bottom: 1.5rem;" id="titrePhotos" style="display:none;">Photos du projet</h2>
+        <div class="photos-grid" id="galerieRealisation">
+            <div class="loading">Chargement des photos...</div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Récupérer l'ID dans l'URL (ex: realisation.html?id=5)
+            var urlParams = new URLSearchParams(window.location.search);
+            var id = urlParams.get('id');
+
+            if (!id) {
+                document.getElementById('titreRealisation').textContent = "Réalisation introuvable";
+                document.getElementById('galerieRealisation').innerHTML = "";
+                return;
+            }
+
+            // Appel API
+            API.get('realisations.php').then(function(res) {
+                var realisations = res.data || [];
+                var realisation = realisations.find(function(r) { return r.id == id; });
+
+                if (!realisation) {
+                    document.getElementById('titreRealisation').textContent = "Réalisation introuvable";
+                    document.getElementById('galerieRealisation').innerHTML = "<p>Cette réalisation n'existe plus.</p>";
+                    return;
+                }
+
+                // 1. Afficher le TITRE
+                document.getElementById('titreRealisation').textContent = realisation.titre;
+
+                // 2. Afficher la DESCRIPTION
+                var descContainer = document.getElementById('descriptionRealisation');
+                var texteDesc = document.getElementById('texteDescription');
+                if (realisation.description && realisation.description.length > 0) {
+                    texteDesc.textContent = realisation.description;
+                    descContainer.style.display = "block";
+                }
+
+                // 3. Afficher les PHOTOS
+                var galleryContainer = document.getElementById('galerieRealisation');
+                var html = '';
+
+                // Photo principale
+                if (realisation.photo_principale) {
+                    html += '<img src="' + realisation.photo_principale + '" alt="Photo principale">';
+                }
+
+                // Photos secondaires
+                if (realisation.photos && realisation.photos.length > 0) {
+                    for (var i = 0; i < realisation.photos.length; i++) {
+                        html += '<img src="' + realisation.photos[i] + '" alt="Photo du projet">';
+                    }
+                }
+
+                if (html === '') {
+                    html = '<p style="text-align:center; color:#999;">Aucune photo disponible pour cette réalisation.</p>';
+                }
+
+                galleryContainer.innerHTML = html;
+
+            }).catch(function(error) {
+                console.error(error);
+                document.getElementById('titreRealisation').textContent = "Erreur de chargement";
+                document.getElementById('galerieRealisation').innerHTML = "<p>Impossible de charger les données. Vérifiez que le serveur WAMP est allumé.</p>";
+            });
+        });
+    </script>
+        <!-- MODAL ABONNEMENT -->
+    <div class="modal" id="abonnementModal">
+        <div class="modal-content" style="text-align:center;">
+            <span class="modal-close" onclick="document.getElementById('abonnementModal').classList.remove('active')">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">📧 Restez informé</h3>
+            <p style="color: #666; margin-bottom: 1.5rem; font-size: 0.9rem;">Inscrivez-vous pour recevoir toutes nos actualités et nouveautés par email.</p>
+            
+            <form onsubmit="sAbonner(event)">
+                <input type="email" id="emailAbonnement" required placeholder="Votre adresse email" style="width: 100%; padding: 0.8rem; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 1rem; font-family: inherit;">
+                <button type="submit" class="btn-primary" style="width: 100%;">S'abonner</button>
+            </form>
+            <p id="msgAbonnement" style="margin-top: 1rem; font-weight: 500; display: none;"></p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+        } catch (Exception $e) {
+            // On force l'affichage de l'erreur pour comprendre
+            echo json_encode(array('success' => false, 'error' => 'ERREUR SMTP : ' . $mail->ErrorInfo));
+            exit;
+        }

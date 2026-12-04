@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - ALIEVINO</title>
+    <!-- Lien vers le CSS du dashboard -->
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- BARRE LATÉRALE -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <h2>ALIEVINO</h2>
+            <span id="userRole">Chargement...</span>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <button class="logout-btn" onclick="logout()">🚪 Déconnexion</button>
+    </aside>
+    
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+        <header class="topbar">
+            <h1 id="pageTitle">Tableau de Bord</h1>
+            <div class="user-info">
+                <span id="userName"></span>
+            </div>
+        </header>
+        <div class="content" id="contentArea">
+            <!-- Le contenu sera injecté ici par le JS -->
+        </div>
+    </main>
+
+    <!-- ⚠️ L'ORDRE DES SCRIPTS EST TRÈS IMPORTANT ⚠️ -->
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
